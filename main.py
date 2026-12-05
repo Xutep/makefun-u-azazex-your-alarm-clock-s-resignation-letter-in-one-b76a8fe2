@@ -22,7 +22,9 @@ def main() -> None:
         raise SystemExit(f"line is {len(text)} characters, must be 1-199")
     if not text.strip():
         raise SystemExit("line must not be only whitespace")
-    out_dir = "/output"
+    # The harness runs the program with /output mounted; allow an override
+    # for local testing without changing the default behaviour.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text)
